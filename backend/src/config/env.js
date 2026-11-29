@@ -26,9 +26,9 @@ module.exports = {
   AXIOM_EDGE:    process.env.AXIOM_EDGE    || null,
   QUOTA_DB_PATH: process.env.QUOTA_DB_PATH || path.join(__dirname, '../../data/quota.db'),
   
-    // Email Relay
-  GMAIL_USER:              process.env.GMAIL_USER              || null,
-  GMAIL_APP_PASSWORD:      process.env.GMAIL_APP_PASSWORD      || null,
+  // Email Relay (Resend HTTPS API)
+  RESEND_API_KEY:          process.env.RESEND_API_KEY          || null,
+  CONTACT_FROM_EMAIL:      process.env.CONTACT_FROM_EMAIL      || 'Portfolio Contact <onboarding@resend.dev>',
   CONTACT_RECIPIENT_EMAIL: process.env.CONTACT_RECIPIENT_EMAIL || null,
 
   // Cloudflare R2
