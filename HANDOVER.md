@@ -41,13 +41,15 @@ backend is on Render. The browser calls the backend directly (cross-origin).
 - `vite.config.js` has `base: '/'`. A stale sub-path caused a blank white page
   with HTTP 200.
 
-### Chatbot is still in "coming soon" mode
-`const STATIC_MODE = true;` is on line 10 of
-`frontend/src/components/chatbot/ChatBot.jsx`. While it is `true`, the chat
-panel shows "Chat Coming Soon" and the input is not rendered, so **no chat
-messages reach the backend**. To go live, set it to `false` in a PR. Not yet
-verified end-to-end on Azure: the live chat, contact form and CV download.
-(A direct POST to the backend `/api/contact` returned 200 earlier.)
+### Chatbot switch
+`const STATIC_MODE` is on line 10 of
+`frontend/src/components/chatbot/ChatBot.jsx`. When `true`, the chat panel shows
+"Chat Coming Soon" and **no chat messages reach the backend**. It is `false`
+once PR `fix/enable-chatbot-and-cleanup` is merged. That PR also raises the
+health-ping timeout to 60 s and removes the dead `/api/*` rewrite.
+
+Not yet verified end-to-end on Azure: the live chat, contact form and CV
+download. (A direct POST to the backend `/api/contact` returned 200 earlier.)
 
 ---
 
@@ -72,12 +74,12 @@ Portfolio-App/
 │   │   │   ├── ContactForm.jsx / Footer.jsx
 │   │   │   └── chatbot/
 │   │   │       ├── ChatBot.jsx          ← STATIC_MODE flag lives here (line 10)
-│   │   │       ├── ChatPanel.jsx        ← shows coming-soon panel when staticMode=true
+│   │   │       ├── ChatPanel.jsx        ← shows coming-soon panel only when staticMode=true
 │   │   │       ├── ChatBubble.jsx
 │   │   │       └── ChatMessage.jsx
 │   │   ├── styles/                      ← per-section CSS files (never edit global.css directly)
 │   │   └── utils/helpers.js             ← fallbackProjects + typingRoles (fallback only)
-│   ├── staticwebapp.config.json         ← SPA fallback; the /api rewrite in it is dead on Free
+│   ├── staticwebapp.config.json         ← SPA fallback only (an /api rewrite does not work on Free)
 │   ├── vite.config.js                   ← base='/'
 │   └── package.json
 ├── backend/                             ← Node 22 + Express (deployed on Render)
@@ -133,17 +135,12 @@ used if the fetch fails.
 
 ## 7. What Is NOT Done Yet
 
-1. **Turn the chatbot on:** set `STATIC_MODE = false` in `ChatBot.jsx` (PR), then
-   test chat on the Azure URL. Wait for the Render cold start on the first try.
-2. **Live smoke test on Azure:** contact form, CV download and chat, end-to-end.
-3. **Cold-start timeout (ADR-0008):** `PING_TIMEOUT_MS = 8000` in
-   `frontend/src/App.jsx` is probably too short for a ~50 s Render cold start.
-4. **Render env vars to confirm:** `CLIENT_URL`, `AXIOM_EDGE`, `AXIOM_DATASET`.
-5. **Remove the dead `/api/*` rewrite** from `frontend/staticwebapp.config.json`.
-6. **`backend/.env.example`** still lists an old recipient address; the real one is
-   `ikageng.sebesho@outlook.com`.
-7. **Project card** still says "Phase 5 of 6, 75%". Update `projects.json` and
-   `helpers.js` together when the phase is closed.
+1. **Live smoke test on Azure** after the chatbot PR merges: contact form, CV
+   download and chat, end-to-end. The first request after idle waits for Render
+   to wake (~50 s, estimate; `PING_TIMEOUT_MS` is 60000).
+2. **Render env vars to confirm:** `CLIENT_URL`, `AXIOM_EDGE`, `AXIOM_DATASET`.
+3. **Project card** still says "Phase 5 of 6, 75%". Update `projects.json` and
+   `helpers.js` together when the smoke test passes and the phase is closed.
 
 ---
 
@@ -151,7 +148,7 @@ used if the fetch fails.
 
 | Task | File to edit |
 |---|---|
-| Toggle chatbot live/coming-soon | `frontend/src/components/chatbot/ChatBot.jsx` line 10 |
+| Toggle chatbot live / coming-soon | `frontend/src/components/chatbot/ChatBot.jsx` line 10 (`STATIC_MODE`) |
 | Update project cards | `frontend/public/projects.json` AND `frontend/src/utils/helpers.js` |
 | Edit chatbot persona/knowledge | `backend/src/prompts/skikszilcho-system-prompt.md` |
 | Change typing roles | `frontend/src/utils/helpers.js` → `typingRoles` array |

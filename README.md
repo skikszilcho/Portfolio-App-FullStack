@@ -126,7 +126,7 @@ Multiple providers means multiple sets of credentials and dashboards. That cost 
 | Backend on Render | ✅ Deployed |
 | Contact form (Resend), CV download (R2), Dockerfiles, CI | ✅ Built |
 | Images served from public R2 bucket | ✅ Live |
-| Chatbot | ⬜ Still in "coming soon" mode (`STATIC_MODE = true` in `ChatBot.jsx`); to be switched on |
+| Chatbot | ✅ Enabled (`STATIC_MODE = false` in `ChatBot.jsx`); end-to-end test on Azure pending |
 
 ---
 
