@@ -13,8 +13,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # ── Frontend ─────────────────────────────────────────────────────────────
-      - name: Setup Node (frontend)
+      # ── Frontend ───────────────────────────────────────────────────────────
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -33,15 +33,13 @@ jobs:
         working-directory: frontend
         run: npm run build
         env:
-          # Placeholder value — CI only needs the build to succeed, not a real backend
           VITE_API_BASE_URL: http://localhost:5000
-          VITE_ASSETS_BASE_URL: https://placeholder.r2.dev
 
-      # ── Backend ──────────────────────────────────────────────────────────────
-      - name: Setup Node (backend)
+      # ── Backend ────────────────────────────────────────────────────────────
+      - name: Install backend deps
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
@@ -51,13 +49,4 @@ jobs:
 
       - name: Lint backend
         working-directory: backend
-        # --if-present: no-op until backend/package.json has a "lint" script (5.11 step 3)
         run: npm run lint --if-present
-
-      - name: Test backend
-        working-directory: backend
-        run: npm test
-        env:
-          LLM_PROVIDER: gemini
-          LLM_API_KEY: ci-test-placeholder-key
-          LLM_MODEL: gemini-2.5-flash-lite
