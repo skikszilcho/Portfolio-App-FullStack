@@ -5,9 +5,9 @@ import { sendChatMessage } from '../../api/chat';
 
 const SESSION_CAP = 10;
 
-// Set true when deploying to a static host (GitHub Pages) with no backend.
-// The chat panel will show a "coming soon" placeholder instead of the live input.
-const STATIC_MODE = true;
+// Set true only when deploying with no backend. The chat panel will show a
+// "coming soon" placeholder instead of the live input.
+const STATIC_MODE = false;
 
 function ChatBot({ backendStatus, onRetry }) {
   const [isOpen, setIsOpen] = useState(false);
