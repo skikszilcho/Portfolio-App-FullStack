@@ -28,7 +28,6 @@ app.use('/api/cv',      cvRouter);                         // added in step 5.4
 
 app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
 
-// eslint-disable-next-line no-unused-vars
 app.use((err, _req, res, _next) => {
   console.error(err.stack);
   res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
