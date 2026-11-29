@@ -11,7 +11,8 @@ import Footer from './components/Footer.jsx';
 import ChatBot from './components/chatbot/ChatBot.jsx';
 import { API_BASE } from './api/base.js';
 
-const PING_TIMEOUT_MS = 8000;
+// Render's free tier takes roughly 50 s to wake from idle, so allow 60 s.
+const PING_TIMEOUT_MS = 60000;
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);

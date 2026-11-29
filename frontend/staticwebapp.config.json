@@ -1,12 +1,6 @@
 {
-  "routes": [
-    {
-      "route": "/api/*",
-      "rewrite": "https://portfolio-app-backend-8urg.onrender.com/api/{*}"
-    }
-  ],
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/images/*.{png,jpg,gif}", "/css/*", "/js/*"]
+    "exclude": ["/assets/*", "/images/*.{png,jpg,gif}", "/css/*", "/js/*"]
   }
 }
