@@ -1,3 +1,5 @@
+import { ASSETS_BASE_URL } from '../../config/env.js';
+
 function ChatBubble({ isOpen, onClick }) {
   return (
     <div className="chat-bubble-wrapper">
@@ -13,7 +15,7 @@ function ChatBubble({ isOpen, onClick }) {
       >
         {isOpen
           ? <i className="bx bx-x"></i>
-          : <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Skikszilcho" className="chat-bubble-logo" />
+          : <img src={`${ASSETS_BASE_URL}/logo.png`} alt="Skikszilcho" className="chat-bubble-logo" />
         }
       </button>
     </div>
