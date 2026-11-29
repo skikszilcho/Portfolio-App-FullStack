@@ -26,6 +26,8 @@ const contact = asyncHandler(async (req, res) => {
 
     return res.status(200).json({ ok: true });
   } catch (err) {
+    // Log locally first so the real cause is visible even if Axiom is down.
+    console.error('[contact] sendMail failed:', err.code, err.message);
     logEvent({
       event_type:    'contact_error',
       ip_hash:       hashIp(req.ip),

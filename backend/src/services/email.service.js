@@ -8,12 +8,17 @@ const {
 // Create a reusable transporter (singleton — created once at module load).
 // Gmail SMTP with App Password authentication.
 // Requires 2FA enabled on GMAIL_USER account.
+// Short timeouts: if outbound SMTP is blocked, fail in seconds instead of
+// hanging for nodemailer's 2-minute default.
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
     user: GMAIL_USER,
     pass: GMAIL_APP_PASSWORD,
   },
+  connectionTimeout: 10000,
+  greetingTimeout:   10000,
+  socketTimeout:     15000,
 });
 
 /**

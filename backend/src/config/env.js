@@ -23,6 +23,7 @@ module.exports = {
   LLM_MODEL:     process.env.LLM_MODEL,
   AXIOM_API_KEY: process.env.AXIOM_API_KEY || null,
   AXIOM_DATASET: process.env.AXIOM_DATASET || 'portfolio-events',
+  AXIOM_EDGE:    process.env.AXIOM_EDGE    || null,
   QUOTA_DB_PATH: process.env.QUOTA_DB_PATH || path.join(__dirname, '../../data/quota.db'),
   
     // Email Relay

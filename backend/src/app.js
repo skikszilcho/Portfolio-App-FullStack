@@ -11,6 +11,10 @@ const cvRouter      = require('./routes/cv.route');         // added in step 5.4
 
 const app = express();
 
+// Render (and Azure SWA in front of it) set X-Forwarded-For. Trust one proxy hop
+// so express-rate-limit and req.ip see the forwarded address, not the proxy.
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(cors({ origin: CLIENT_URL }));
 app.use(morgan('dev'));
