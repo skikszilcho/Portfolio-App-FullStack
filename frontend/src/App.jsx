@@ -9,6 +9,7 @@ import Education from './components/Education.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import Footer from './components/Footer.jsx';
 import ChatBot from './components/chatbot/ChatBot.jsx';
+import { API_BASE } from './api/base.js';
 
 const PING_TIMEOUT_MS = 8000;
 
@@ -29,7 +30,7 @@ function App() {
       const controller = new AbortController();
       const timeoutId  = setTimeout(() => controller.abort(), PING_TIMEOUT_MS);
 
-      const response = await fetch('/api/health', { signal: controller.signal });
+      const response = await fetch(`${API_BASE}/api/health`, { signal: controller.signal });
       clearTimeout(timeoutId);
 
       setBackendStatus(response.ok ? 'online' : 'error');

@@ -1,3 +1,5 @@
+import { API_BASE } from './base.js';
+
 // Generate or retrieve a stable session ID for this browser.
 // Stored in localStorage — survives page reloads, prevents quota bypass by refreshing.
 function getSessionId() {
@@ -13,7 +15,7 @@ function getSessionId() {
 // Returns the assistant's reply string.
 // Throws an Error with a user-facing message on failure.
 export async function sendChatMessage(messages) {
-  const response = await fetch('/api/chat', {
+  const response = await fetch(`${API_BASE}/api/chat`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
