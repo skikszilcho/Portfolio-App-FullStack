@@ -18,7 +18,7 @@ import react from '@vitejs/plugin-react';
 // import vue   from '@vitejs/plugin-vue';     // CHANGE: uncomment for Vue
 
 export default defineConfig({
-  base: '/Portfolio-App-FullStack/',  // GitHub Pages — repo name sub-path
+  base: '/',  // Azure SWA / Docker serve from the domain root
 
   plugins: [
     react(),
