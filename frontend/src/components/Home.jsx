@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { typingRoles } from '../utils/helpers.js';
 import { fetchCvUrl } from '../api/cv.js';
+import { ASSETS_BASE_URL } from '../config/env.js';
 
 function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -104,7 +105,7 @@ function Home() {
       <div className="home-img">
         <div className="rhombus"></div>
         <div className="person">
-          <img src={`${import.meta.env.BASE_URL}Picture1.png`} alt="Ikageng Sebesho" />
+          <img src={`${ASSETS_BASE_URL}/Picture1.png`} alt="Ikageng Sebesho" />
         </div>
 
         <div className="profession-container">
